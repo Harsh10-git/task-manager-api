@@ -26,7 +26,7 @@ class TaskCreate(BaseModel):
     due_date: date | None = None
 
 class TaskUpdate(BaseModel):
-    title: str | None = Field(default=None, min_lentth=1, max_length=100)
+    title: str | None = Field(default=None, min_length=1, max_length=100)
     description: str | None = None
     status : TaskStatus | None = None
     due_date: date | None = None
