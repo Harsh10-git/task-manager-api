@@ -4,7 +4,7 @@
 
 A REST API for managing personal tasks, built with FastAPI. Users sign up, log in to get a JWT access token, and manage their own tasks. Each user can only see and edit their own tasks.
 
-**Live demo:** https://task-manager-api-m990.onrender.com (interactive docs at [/docs](https://task-manager-api-m990.onrender.com/docs)). Hosted on a free tier, so the first request after idle can take up to a minute.
+**Live demo:** https://task-manager-api-m990.onrender.com (interactive docs at [/docs](https://task-manager-api-m990.onrender.com/health)). Hosted on a free tier, so the first request after idle can take up to a minute.
 
 ## Features
 
