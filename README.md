@@ -4,7 +4,7 @@
 
 A REST API for managing personal tasks, built with FastAPI. Users sign up, log in to get a JWT access token, and manage their own tasks. Each user can only see and edit their own tasks.
 
-**Live demo:** _coming soon_ (interactive docs at `/docs`)
+**Live demo:** https://task-manager-api-m990.onrender.com (interactive docs at [/docs](https://task-manager-api-m990.onrender.com/docs)). Hosted on a free tier, so the first request after idle can take up to a minute.
 
 ## Features
 
@@ -52,8 +52,9 @@ docker run --rm -p 8000:8000 -e SECRET_KEY="change-me-to-a-long-random-string" t
 | Variable | Purpose | Default |
 |---|---|---|
 | `SECRET_KEY` | Key used to sign JWTs. Set a long random value in production. | insecure dev value |
+| `DATABASE_URL` | Database connection URL (PostgreSQL in production). | `sqlite:///./tasks.db` |
 
-To use PostgreSQL instead of SQLite, change `SQLALCHEMY_DATABASE_URL` in `app/database.py` to a `postgresql+psycopg2://...` URL, remove the SQLite-only `connect_args`, and install `psycopg2-binary`.
+To use PostgreSQL instead of SQLite, set `DATABASE_URL` to a PostgreSQL URL (the app adds the psycopg2 driver prefix automatically). The deployed demo runs on PostgreSQL.
 
 ## API endpoints
 
@@ -81,4 +82,4 @@ To use PostgreSQL instead of SQLite, change `SQLALCHEMY_DATABASE_URL` in `app/da
 
 - Tables are created with `create_all`; a migration tool like Alembic would be the next step.
 - No refresh tokens or password reset yet.
-- SQLite is used for simplicity; PostgreSQL is recommended for real deployments.
+- Local development defaults to SQLite; the hosted demo uses a free PostgreSQL instance, which has no backups and expires after 30 days.
